@@ -27,7 +27,7 @@ Claude, Codex 등 여러 에이전트에서 쓸 수 있는 Agent Skills 형식�
 |---|---|---|
 | 로그인 토스트 | 로그인이 성공적으로 완료되었습니다 | **로그인했어요** |
 | 기능 안내 | 해당 기능은 현재 사용이 불가능합니다 | **지금은 이 기능을 사용할 수 없어요** |
-| 프로필 안내 | 당신의 프로필을 업데이트하세요 | **프로필을 업데이트해 주세요** |
+| 배송 안내 | 당신의 배송지를 확인하세요 | **배송지를 확인해 주세요** |
 | 삭제 확인 | `{name}`을 삭제하시겠습니까? | **`{name}` 항목을 삭제할까요?** |
 
 ssok은 버튼을 누르면 실제로 무슨 일이 일어나는지, 오류가 난 뒤 사용자가 무엇을 할 수 있는지부터 확인합니다. 기존 문구는 화면과 코드를 함께 읽고 어색한 부분만 고칩니다. 이미 충분히 명확한 문구는 그대로 둡니다.
@@ -45,7 +45,7 @@ ssok은 버튼을 누르면 실제로 무슨 일이 일어나는지, 오류가 �
 | 작성 | 새 화면이나 기능을 만들 때 | 말투와 표기를 정하고 [write.md](skills/ssok/references/write.md)를 참고해 코드에 바로 씁니다. 실패, 한도 소진, 결과 없음, 삭제 확인에 필요한 정보를 채운 뒤 검사기로 확인합니다. |
 | 검토 | 이미 있는 문구를 고칠 때 | 원문과 처리 코드를 대조해 제안 표를 만들고, 승인받은 항목만 반영합니다. |
 
-> ssok으로 예약 관리 화면을 만들어 줘. 저장 실패와 결과 없음 안내까지 넣어 줘.
+> ssok으로 강의 관리 화면을 만들어 줘. 저장 실패와 결과 없음 안내까지 넣어 줘.
 
 > ssok으로 한국어 초대 화면을 봐 줘. 초대 전송과 수락 문구를 구분해서 검토하고, 제안만 보여 줘.
 
@@ -233,6 +233,12 @@ UTF-8 파일을 읽습니다. JSON은 문자열 값을, 텍스트와 소스는 �
 도구 보고서는 [Cal.com](https://github.com/calcom/cal.com), [Excalidraw](https://github.com/excalidraw/excalidraw), [Gitea](https://github.com/go-gitea/gitea), [Immich](https://github.com/immich-app/immich), [Jellyfin](https://github.com/jellyfin/jellyfin), [LibreChat](https://github.com/danny-avila/LibreChat), [Mastodon](https://github.com/mastodon/mastodon), [Open WebUI](https://github.com/open-webui/open-webui), [Uptime Kuma](https://github.com/louislam/uptime-kuma)의 공개 번역 파일을 비교했습니다. 이 자료는 규칙이 실제 표현을 과하게 잡을 수 있음을 확인하는 데 쓰였습니다.
 
 ## 변경 이력
+
+### v2.1.0
+
+- **도메인 중립화** 참고 문서의 예시를 커머스, 콘텐츠, 개발, 커뮤니티, 고객지원, 공공, 계정, 생산성 분야로 고르게 나눴습니다.
+- **추상 슬롯 템플릿** 실패·한도·삭제 확인·빈 화면 문구를 어떤 제품에나 맞출 수 있는 문장 틀로 먼저 제시합니다.
+- **제품 적응·환각 방지 가드** 제품의 고유 명사와 용어집을 따르고, 요구사항이나 코드에 없는 기능·요금제 이름·정책·대안을 지어내지 않게 했습니다.
 
 ### v2.0.0
 
