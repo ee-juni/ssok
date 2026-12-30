@@ -11,7 +11,7 @@
 <p>
   <a href="LICENSE"><img alt="라이선스: MIT" src="https://img.shields.io/badge/license-MIT-111111?style=flat-square&amp;labelColor=555555"></a>
   <a href="#설치"><img alt="설치: npx skills" src="https://img.shields.io/badge/install-npx%20skills-111111?style=flat-square&amp;labelColor=555555"></a>
-  <img alt="지원 에이전트: Claude Code, Codex, Cursor" src="https://img.shields.io/badge/agents-Claude%20Code%20%7C%20Codex%20%7C%20Cursor-111111?style=flat-square&amp;labelColor=555555">
+  <img alt="지원 에이전트: Claude, Codex 등" src="https://img.shields.io/badge/agents-Claude%20%2F%20Codex%20%2F%20etc.-111111?style=flat-square&amp;labelColor=555555">
 </p>
 
 <a href="#설치">설치</a> · <a href="#사용">사용</a> · <a href="#로컬-검사기">로컬 검사기</a> · <a href="#파일-구성">파일 구성</a> · <a href="#참고-자료-및-영감-sources--inspiration">참고 자료</a> · <a href="#english">English</a>
@@ -24,7 +24,7 @@
 npx skills add ee-juni/ssok
 ```
 
-Claude Code, Codex, Cursor를 지원하는 Agent Skills 형식입니다. 작업할 프로젝트에서 위 명령을 실행하고 사용하는 에이전트를 선택하세요. 현재 디렉터리 아래 `ssok` 폴더에 로컬 사본이 있으면 `npx skills add ./ssok`로 설치할 수 있습니다.
+Claude, Codex 등 여러 에이전트에서 쓸 수 있는 Agent Skills 형식입니다. 작업할 프로젝트에서 위 명령을 실행하고 사용하는 에이전트를 선택하세요. 현재 디렉터리 아래 `ssok` 폴더에 로컬 사본이 있으면 `npx skills add ./ssok`로 설치할 수 있습니다.
 
 ## 수정 전후
 
