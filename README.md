@@ -6,10 +6,10 @@
   <img alt="ssok — 눈과 뇌에 쏙 들어오는 한국어 UI 문구. 로그인이 성공적으로 완료되었습니다 → 로그인했어요" src="assets/hero-light.png" width="100%">
 </picture>
 
-**AI가 만든 어색한 한국어 UI 문구를, 한눈에 읽히는 자연스러운 문장으로 다듬는 에이전트 스킬입니다.**
+**한국어 UI 문구를 한눈에 읽히는 자연스러운 문장으로 쓰고 다듬는 에이전트 스킬입니다.**
 
 
-<a href="#설치">설치</a> · <a href="#사용">사용</a> · <a href="#로컬-검사기">로컬 검사기</a> · <a href="#파일-구성">파일 구성</a> · <a href="#참고-자료-및-영감-sources--inspiration">참고 자료</a> · <a href="#english">English</a>
+<a href="#설치">설치</a> · <a href="#사용">사용</a> · <a href="#프로젝트에-연결하기">프로젝트 연결</a> · <a href="#로컬-검사기">로컬 검사기</a> · <a href="#파일-구성">파일 구성</a> · <a href="#참고-자료-및-영감-sources--inspiration">참고 자료</a> · <a href="#변경-이력">변경 이력</a> · <a href="#english">English</a>
 
 </div>
 
@@ -30,39 +30,132 @@ Claude, Codex 등 여러 에이전트에서 쓸 수 있는 Agent Skills 형식�
 | 프로필 안내 | 당신의 프로필을 업데이트하세요 | **프로필을 업데이트해 주세요** |
 | 삭제 확인 | `{name}`을 삭제하시겠습니까? | **`{name}` 항목을 삭제할까요?** |
 
-ssok은 버튼을 누르면 실제로 무슨 일이 일어나는지, 오류가 난 뒤 사용자가 무엇을 할 수 있는지부터 확인합니다. 화면과 코드를 함께 읽고 어색한 부분만 고칩니다. 이미 충분히 명확한 문구는 그대로 둡니다.
+ssok은 버튼을 누르면 실제로 무슨 일이 일어나는지, 오류가 난 뒤 사용자가 무엇을 할 수 있는지부터 확인합니다. 기존 문구는 화면과 코드를 함께 읽고 어색한 부분만 고칩니다. 이미 충분히 명확한 문구는 그대로 둡니다.
 
-| 문맥 먼저 읽기 | 의미와 변수 보존 | 승인 후 반영 |
+| 문맥 먼저 읽기 | 의미와 변수 보존 | 모드에 맞게 반영 |
 |---|---|---|
-| 화면, 처리 코드, 번역 키를 함께 확인하고 제품의 말투와 용어를 따릅니다. | 사실관계, 번역 키, 변수, 태그를 지키며 약관과 동의 문구는 보호합니다. | 수정 전후 표를 제안하고, 사용자가 승인한 항목만 반영합니다. |
+| 화면, 처리 코드, 번역 키를 함께 확인하고 제품의 말투와 용어를 따릅니다. | 사실관계, 번역 키, 변수, 태그를 지키며 약관과 동의 문구는 보호합니다. | 새 화면에는 문구를 바로 쓰고, 기존 문구는 수정 전후 표에서 승인받은 항목만 반영합니다. |
 
 ## 사용
 
-문구를 검토할 화면, 파일 또는 번역 키를 요청에 넣어 주세요.
+요청에 따라 두 모드 중 하나로 작업합니다.
+
+| 모드 | 언제 | 진행 방식 |
+|---|---|---|
+| 작성 | 새 화면이나 기능을 만들 때 | 말투와 표기를 정하고 [write.md](skills/ssok/references/write.md)를 참고해 코드에 바로 씁니다. 실패, 한도 소진, 결과 없음, 삭제 확인에 필요한 정보를 채운 뒤 검사기로 확인합니다. |
+| 검토 | 이미 있는 문구를 고칠 때 | 원문과 처리 코드를 대조해 제안 표를 만들고, 승인받은 항목만 반영합니다. |
+
+> ssok으로 예약 관리 화면을 만들어 줘. 저장 실패와 결과 없음 안내까지 넣어 줘.
 
 > ssok으로 한국어 초대 화면을 봐 줘. 초대 전송과 수락 문구를 구분해서 검토하고, 제안만 보여 줘.
 
 > ssok으로 `locales/ko.json`의 `archive` 문구를 봐 줘. 화면과 처리 코드를 확인해서 의미가 분명한 수정은 바로 적용해 줘.
 
-결과는 위치, 원문, 제안, 이유, 판정을 담은 표로 받습니다. **수정**은 고칠 문구, **유지**는 그대로 쓸 문구, **확인 필요**는 제품 동작이나 UI를 먼저 확인할 항목입니다. 기본은 제안을 검토한 뒤 승인한 항목만 반영하는 방식입니다. 팀에서 쓰는 말투나 용어가 있다면 [설정 예시](skills/ssok/references/register-glossary.md)를 참고하세요.
+검토 결과는 위치, 원문, 제안, 이유, 판정을 담은 표로 받습니다. **수정**은 고칠 문구, **유지**는 그대로 쓸 문구, **확인 필요**는 제품 동작이나 UI를 먼저 확인할 항목입니다. 기본은 제안을 검토한 뒤 승인한 항목만 반영하는 방식입니다. 팀에서 쓰는 말투나 용어가 있다면 [설정 예시](skills/ssok/references/register-glossary.md)를 참고하세요.
+
+## 프로젝트에 연결하기
+
+### CLAUDE.md / AGENTS.md
+
+프로젝트 루트의 `CLAUDE.md`나 `AGENTS.md`에 아래 세 줄을 넣으면 화면을 만들 때도 같은 기준을 씁니다. 말투와 표기는 제품에 맞게 바꾸세요.
+
+```markdown
+- 사용자에게 보이는 한국어 문구를 쓰거나 고치기 전에 ssok 스킬을 사용한다.
+- 말투는 합쇼체 진술과 ‘-세요’ 요청, 금액은 24,600원, 시간 범위는 08:30~11:45, 모달을 닫기만 하는 버튼은 ‘닫기’로 쓴다.
+- 실패 문구에는 실패한 일, 현재 상태, 다음 행동을 쓰되 코드가 보장하는 내용만 쓴다.
+```
+
+### Stop 훅과 CI (선택)
+
+변수 뒤 조사가 확실히 틀린 `wrong-josa`만 막는 예시입니다. 검사기는 검토 후보만 있어도 종료 코드 `1`을 반환하므로, 그대로 연결하지 말고 규칙을 골라서 막으세요.
+
+<details>
+<summary>스크립트와 설정 보기</summary>
+
+`.claude/hooks/ssok-stop.mjs`
+
+```js
+import { spawnSync } from 'node:child_process';
+import { readFileSync } from 'node:fs';
+
+const input = JSON.parse(readFileSync(0, 'utf8') || '{}');
+if (input.stop_hook_active) process.exit(0); // 같은 이유로 계속 멈추지 않게 한다
+
+const [checker, ...paths] = process.argv.slice(2);
+const run = spawnSync(process.execPath, [checker, '--json', ...paths], {
+  encoding: 'utf8',
+  maxBuffer: 64 * 1024 * 1024,
+});
+let report;
+try { report = JSON.parse(run.stdout); } catch { /* 아래에서 실행 오류로 처리한다 */ }
+
+const wrong = (report?.findings ?? []).filter(({ rule }) => rule === 'wrong-josa');
+if (wrong.length) {
+  console.error(wrong.map(f => `${f.file}:${f.line ?? f.key} ${f.match} ${f.message}`).join('\n'));
+  process.exit(2); // Claude Code가 이 내용을 읽고 고친다
+}
+if (!report || report.errors?.length) {
+  console.error(run.stderr || 'ssok 검사기를 실행하지 못했습니다. 경로를 확인해 주세요.');
+  process.exit(1); // 훅에서는 막지 않고 알리며, CI에서는 실패로 처리된다
+}
+```
+
+Claude Code의 `.claude/settings.json`에 등록합니다. `src`는 문구가 있는 경로로 바꾸세요.
+
+```json
+{
+  "hooks": {
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"$CLAUDE_PROJECT_DIR/.claude/hooks/ssok-stop.mjs\" \"$CLAUDE_PROJECT_DIR/.claude/skills/ssok/scripts/check.mjs\" \"$CLAUDE_PROJECT_DIR/src\""
+          }
+        ]
+      }
+    ]
+  }
+}
+```
+
+CI에서도 같은 스크립트를 씁니다. 스킬 폴더와 훅 스크립트를 저장소에 커밋해 두어야 합니다. GitHub Actions에서는 다음 단계를 추가하세요.
+
+```yaml
+- name: 한국어 조사 검사
+  run: echo '{}' | node .claude/hooks/ssok-stop.mjs .claude/skills/ssok/scripts/check.mjs src
+```
+
+스킬을 다른 경로에 설치했다면 `check.mjs` 경로를 맞춰 주세요.
+
+</details>
 
 ## 로컬 검사기
 
-Node.js 18 이상에서 실행합니다. 검사기는 파일을 읽고 결과를 출력합니다.
+Node.js 18 이상에서 실행합니다. 문자열을 따로 추출하지 말고 소스 파일이나 폴더를 그대로 넘기세요. 검사기는 파일을 읽고 결과를 출력합니다.
 
 ```bash
 node skills/ssok/scripts/check.mjs --help
-node skills/ssok/scripts/check.mjs locales/ko.json
+node skills/ssok/scripts/check.mjs index.html app.js
+node skills/ssok/scripts/check.mjs src/ locales/ko.json
 node skills/ssok/scripts/check.mjs --json copy.txt
 node skills/ssok/scripts/check.mjs --compare /tmp/ko-before.json locales/ko.json
 ```
+
+변수 뒤의 조사는 앞말의 받침을 추론해 판정합니다. 예를 들어 값이 항상 ‘원’으로 끝나면 ‘이’는 통과하고 ‘가’는 알려 줍니다.
+
+| 규칙 | 심각도 | 알려 주는 것 |
+|---|---|---|
+| `wrong-josa` | `review` | 받침과 조사가 확실히 어긋난 곳 |
+| `fixed-josa` | `review` | 끝소리를 알 수 없거나 값에 따라 조사가 달라지는 곳 |
+| `dead-end-failure` | `info` | 실패만 알리고 현재 상태나 다음 행동이 없는 문구 |
 
 <details>
 <summary>검사 결과, 종료 코드, 파일 탐색 방식 자세히 보기</summary>
 
 UTF-8 파일을 읽습니다. JSON은 문자열 값을, 텍스트와 소스는 줄 번호를 유지하며 문구 후보를 살핍니다. JavaScript, TypeScript, JSX, TSX, Vue, Svelte, HTML, Markdown, YAML, Swift Strings, XML, Kotlin, Swift를 지원합니다. 소스와 마크업은 전체 문법을 해석하지 않으므로 주석, 문자열 경계와 렌더링은 사용처에서도 확인하세요.
 
-문구 검사의 `review`는 고정 조사, 어미 혼용, 일부 번역투를 살펴보라는 표시입니다. `info`는 ‘만들어지다’처럼 문법에 맞으며 문맥에 따라 그대로 쓸 표현을 알립니다. `--compare`는 JSON 키별 또는 일반 텍스트 파일 단위로 자리표시자, ICU 분기, 태그 구조를 대조해 차이를 `difference`로 표시합니다.
+문구 검사의 `review`는 변수 뒤 조사, 어미 혼용, 일부 번역투를 살펴보라는 표시입니다. `info`는 ‘만들어지다’처럼 문법에 맞으며 문맥에 따라 그대로 쓸 표현과 막다른 실패 문구를 알립니다. `--compare`는 JSON 키별 또는 일반 텍스트 파일 단위로 자리표시자, ICU 분기, 태그 구조를 대조해 차이를 `difference`로 표시합니다.
 
 - `0`은 검토 후보와 비교 차이가 없을 때입니다. `info`만 있어도 `0`입니다.
 - `1`은 `review` 또는 `difference`가 있을 때입니다.
@@ -78,7 +171,8 @@ UTF-8 파일을 읽습니다. JSON은 문자열 값을, 텍스트와 소스는 �
 
 | 경로 | 내용 |
 |---|---|
-| [skills/ssok/SKILL.md](skills/ssok/SKILL.md) | 문구 수집부터 제안, 승인, 반영, 검증까지 |
+| [skills/ssok/SKILL.md](skills/ssok/SKILL.md) | 작성·검토 모드 선택부터 제안, 승인, 반영, 검증까지 |
+| [skills/ssok/references/write.md](skills/ssok/references/write.md) | 새 화면을 만들 때 먼저 읽는 5KB 이하 요약 |
 | [skills/ssok/references/](skills/ssok/references/) | 의미 보존, 번역투, 컴포넌트, 표기, 말투와 용어, 판정 사례 |
 | [skills/ssok/scripts/check.mjs](skills/ssok/scripts/check.mjs) | 의존성 없이 실행하는 읽기 전용 검사기 |
 | [research/](research/) | 조사 보고서 네 편. 조사 당시의 근거 표기를 포함한 원본 |
@@ -138,9 +232,20 @@ UTF-8 파일을 읽습니다. JSON은 문자열 값을, 텍스트와 소스는 �
 
 도구 보고서는 [Cal.com](https://github.com/calcom/cal.com), [Excalidraw](https://github.com/excalidraw/excalidraw), [Gitea](https://github.com/go-gitea/gitea), [Immich](https://github.com/immich-app/immich), [Jellyfin](https://github.com/jellyfin/jellyfin), [LibreChat](https://github.com/danny-avila/LibreChat), [Mastodon](https://github.com/mastodon/mastodon), [Open WebUI](https://github.com/open-webui/open-webui), [Uptime Kuma](https://github.com/louislam/uptime-kuma)의 공개 번역 파일을 비교했습니다. 이 자료는 규칙이 실제 표현을 과하게 잡을 수 있음을 확인하는 데 쓰였습니다.
 
+## 변경 이력
+
+### v2.0.0
+
+- **작성·검토 모드 분리** 새 화면에는 문구를 바로 쓰고, 기존 문구는 제안과 승인을 거칩니다.
+- **작성용 요약 추가** `references/write.md`에 상태별 필수 정보, 버튼, 표기, 조사, 말투를 모았습니다.
+- **실패 안내 보강** 실패·한도 소진·결과 없음·삭제 확인에 필요한 정보를 정하고, 보존된 상태와 다음 행동을 빠뜨리지 않게 했습니다.
+- **받침을 인식하는 조사 검사** 확실히 틀린 조사는 `wrong-josa`, 판단할 수 없는 조사는 `fixed-josa`로 나눕니다. 막다른 실패 문구는 `dead-end-failure`로 알립니다.
+- **업무용 앱의 기본 말투 확정** 합쇼체 진술과 ‘-세요’ 요청을 씁니다.
+- **프로젝트 연결 예시 추가** `CLAUDE.md`·`AGENTS.md` 스니펫과 Stop 훅·CI 예시를 넣었습니다.
+
 ## English
 
-`ssok` is an Agent Skill for reviewing Korean UI copy. It reads the UI and code before proposing edits, preserves facts and formatting tokens, and lets users approve changes before they are applied. Its optional checker runs locally with Node.js and no dependencies.
+`ssok` is an Agent Skill for writing and reviewing Korean UI copy. In write mode it adds copy directly to new screens, covering what happened, what was preserved, and what to do next, as far as the code guarantees it. In review mode it reads the UI and code before proposing edits, preserves facts and formatting tokens, and lets users approve changes before they are applied. Its optional checker runs locally with Node.js and no dependencies.
 
 ---
 
