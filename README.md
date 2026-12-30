@@ -8,11 +8,6 @@
 
 **AI가 만든 어색한 한국어 UI 문구를, 한눈에 읽히는 자연스러운 문장으로 다듬는 에이전트 스킬입니다.**
 
-<p>
-  <a href="LICENSE"><img alt="라이선스: MIT" src="https://img.shields.io/badge/license-MIT-111111?style=flat-square&amp;labelColor=555555"></a>
-  <a href="#설치"><img alt="설치: npx skills" src="https://img.shields.io/badge/install-npx%20skills-111111?style=flat-square&amp;labelColor=555555"></a>
-  <img alt="지원 에이전트: Claude, Codex 등" src="https://img.shields.io/badge/agents-Claude%20%2F%20Codex%20%2F%20etc.-111111?style=flat-square&amp;labelColor=555555">
-</p>
 
 <a href="#설치">설치</a> · <a href="#사용">사용</a> · <a href="#로컬-검사기">로컬 검사기</a> · <a href="#파일-구성">파일 구성</a> · <a href="#참고-자료-및-영감-sources--inspiration">참고 자료</a> · <a href="#english">English</a>
 
