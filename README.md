@@ -1,16 +1,45 @@
-# ssok
+<div align="center">
 
-눈과 뇌에 쏙 들어오는 한국어 UI 문구를 위한 에이전트 스킬입니다. 버튼을 누르면 실제로 무슨 일이 일어나는지, 오류가 난 뒤 사용자가 무엇을 할 수 있는지부터 확인합니다. 화면과 코드를 함께 읽고 어색한 부분만 고칩니다. 이미 충분히 명확한 문구는 그대로 둡니다.
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/hero-dark.png">
+  <source media="(prefers-color-scheme: light)" srcset="assets/hero-light.png">
+  <img alt="ssok — 눈과 뇌에 쏙 들어오는 한국어 UI 문구. 로그인이 성공적으로 완료되었습니다 → 로그인했어요" src="assets/hero-light.png" width="100%">
+</picture>
+
+**AI가 만든 어색한 한국어 UI 문구를, 한눈에 읽히는 자연스러운 문장으로 다듬는 에이전트 스킬입니다.**
+
+<p>
+  <a href="LICENSE"><img alt="라이선스: MIT" src="https://img.shields.io/badge/license-MIT-111111?style=flat-square&amp;labelColor=555555"></a>
+  <a href="#설치"><img alt="설치: npx skills" src="https://img.shields.io/badge/install-npx%20skills-111111?style=flat-square&amp;labelColor=555555"></a>
+  <img alt="지원 에이전트: Claude Code, Codex, Cursor" src="https://img.shields.io/badge/agents-Claude%20Code%20%7C%20Codex%20%7C%20Cursor-111111?style=flat-square&amp;labelColor=555555">
+</p>
+
+<a href="#설치">설치</a> · <a href="#사용">사용</a> · <a href="#로컬-검사기">로컬 검사기</a> · <a href="#파일-구성">파일 구성</a> · <a href="#참고-자료-및-영감-sources--inspiration">참고 자료</a> · <a href="#english">English</a>
+
+</div>
 
 ## 설치
-
-Claude Code, Codex, Cursor를 지원하는 Agent Skills 형식입니다. 작업할 프로젝트에서 다음 명령을 실행하고 사용하는 에이전트를 선택하세요.
 
 ```bash
 npx skills add ee-juni/ssok
 ```
 
-현재 디렉터리 아래 `ssok` 폴더에 로컬 사본이 있으면 `npx skills add ./ssok`로 설치할 수 있습니다.
+Claude Code, Codex, Cursor를 지원하는 Agent Skills 형식입니다. 작업할 프로젝트에서 위 명령을 실행하고 사용하는 에이전트를 선택하세요. 현재 디렉터리 아래 `ssok` 폴더에 로컬 사본이 있으면 `npx skills add ./ssok`로 설치할 수 있습니다.
+
+## 수정 전후
+
+| 화면 | 수정 전 | 수정 후 |
+|---|---|---|
+| 로그인 토스트 | 로그인이 성공적으로 완료되었습니다 | **로그인했어요** |
+| 기능 안내 | 해당 기능은 현재 사용이 불가능합니다 | **지금은 이 기능을 사용할 수 없어요** |
+| 프로필 안내 | 당신의 프로필을 업데이트하세요 | **프로필을 업데이트해 주세요** |
+| 삭제 확인 | `{name}`을 삭제하시겠습니까? | **`{name}` 항목을 삭제할까요?** |
+
+ssok은 버튼을 누르면 실제로 무슨 일이 일어나는지, 오류가 난 뒤 사용자가 무엇을 할 수 있는지부터 확인합니다. 화면과 코드를 함께 읽고 어색한 부분만 고칩니다. 이미 충분히 명확한 문구는 그대로 둡니다.
+
+| 문맥 먼저 읽기 | 의미와 변수 보존 | 승인 후 반영 |
+|---|---|---|
+| 화면, 처리 코드, 번역 키를 함께 확인하고 제품의 말투와 용어를 따릅니다. | 사실관계, 번역 키, 변수, 태그를 지키며 약관과 동의 문구는 보호합니다. | 수정 전후 표를 제안하고, 사용자가 승인한 항목만 반영합니다. |
 
 ## 사용
 
@@ -33,6 +62,9 @@ node skills/ssok/scripts/check.mjs --json copy.txt
 node skills/ssok/scripts/check.mjs --compare /tmp/ko-before.json locales/ko.json
 ```
 
+<details>
+<summary>검사 결과, 종료 코드, 파일 탐색 방식 자세히 보기</summary>
+
 UTF-8 파일을 읽습니다. JSON은 문자열 값을, 텍스트와 소스는 줄 번호를 유지하며 문구 후보를 살핍니다. JavaScript, TypeScript, JSX, TSX, Vue, Svelte, HTML, Markdown, YAML, Swift Strings, XML, Kotlin, Swift를 지원합니다. 소스와 마크업은 전체 문법을 해석하지 않으므로 주석, 문자열 경계와 렌더링은 사용처에서도 확인하세요.
 
 문구 검사의 `review`는 고정 조사, 어미 혼용, 일부 번역투를 살펴보라는 표시입니다. `info`는 ‘만들어지다’처럼 문법에 맞으며 문맥에 따라 그대로 쓸 표현을 알립니다. `--compare`는 JSON 키별 또는 일반 텍스트 파일 단위로 자리표시자, ICU 분기, 태그 구조를 대조해 차이를 `difference`로 표시합니다.
@@ -45,7 +77,9 @@ UTF-8 파일을 읽습니다. JSON은 문자열 값을, 텍스트와 소스는 �
 
 기본 출력에는 발견 이유와 위치가 나오고, 검사·건너뜀 파일 수는 stderr로 표시합니다. `--json`은 발견 이유를 `message`에 담습니다. 조사나 말투의 적합성, 수치와 사실의 보존, 실제 화면 동작은 사용처에서 확인합니다.
 
-## 구성
+</details>
+
+## 파일 구성
 
 | 경로 | 내용 |
 |---|---|
@@ -53,6 +87,7 @@ UTF-8 파일을 읽습니다. JSON은 문자열 값을, 텍스트와 소스는 �
 | [skills/ssok/references/](skills/ssok/references/) | 의미 보존, 번역투, 컴포넌트, 표기, 말투와 용어, 판정 사례 |
 | [skills/ssok/scripts/check.mjs](skills/ssok/scripts/check.mjs) | 의존성 없이 실행하는 읽기 전용 검사기 |
 | [research/](research/) | 조사 보고서 네 편. 조사 당시의 근거 표기를 포함한 원본 |
+| [assets/hero.html](assets/hero.html) | README 히어로 이미지 원본. 수정 후 `node assets/render.mjs`로 라이트·다크 이미지를 다시 만듭니다. 필요한 도구는 [render.mjs](assets/render.mjs) 상단에 있습니다. |
 
 ## 참고 자료 및 영감 (Sources & Inspiration)
 
@@ -112,4 +147,8 @@ UTF-8 파일을 읽습니다. JSON은 문자열 값을, 텍스트와 소스는 �
 
 `ssok` is an Agent Skill for reviewing Korean UI copy. It reads the UI and code before proposing edits, preserves facts and formatting tokens, and lets users approve changes before they are applied. Its optional checker runs locally with Node.js and no dependencies.
 
-[MIT License](LICENSE)
+---
+
+## 라이선스
+
+[MIT License](LICENSE). README 히어로 이미지에 사용한 Pretendard 글꼴은 [SIL Open Font License 1.1](assets/fonts/OFL-Pretendard.txt)을 따릅니다.
